@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+ 
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>my-dashboard Tailwind</title>
+    <link rel="stylesheet" href="./src/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+  </head>
+  <body class="bg-gray-100 overflow-hidden">
+    <!-- Container -->
+    <div class="flex min-h-screen">
+        <!-- Main Content -->
+         <div class="flex-1 flex flex-col">
+          <!-- Header -->
+           <header class="flex bg-white items-center justify-between px-4 md:px-6 py-4 sticky shadow-sm overflow-hidden">
+            
+            <div class="flex items-center gap-3">
+              <button id="menuBtn" class="lg:hidden text-xl text-gray-700">
+                <i class="fas fa-bars"></i>
+              </button>
+              <span class="font-inter font-bold not-italic text-xl leading-7">Dashboard</span>
+            </div>
+            <div class=" gap-4 flex items-center">
+              <input type="text" placeholder="Search..." class="hidden md:block w-48  px-4 py-2 rounded-lg border border-gray-300">
+              <div class="max-w-4.5 h-max-h-[28px] relative inline-block">
+                  <i class="fas fa-bell text-gray-600 font-black text-xl leading-7">
+                  </i>
+                  <span class="absolute -top-2 -right-2 flex h-4 w-4 justify-center items-center rounded-full max-w-4 max-h-4 bg-red-500 text-white">3</span>
+              </div>
+              <img src="./src/img/550d7b3af1e318a151f9b43f5da55e1bb821309a.png" alt="John doe" class="hidden md:block rounded-full w-8 h-8 object-cover">
+            </div>
+           </header>
+
+
+           <main class="p-4  md:p-6 lg:p-8 overflow-y-auto space-y-6">
+              <!-- Welcome Card -->
+              <div class=" flex flex-col w-full rounded-xl p-6 md:p-8 gap-1 bg-linear-to-r from-[#2563EB] to-[#4F46E5] shadow-xl">
+                <span class="w-full h-8"><h2 class="text-xl font-inter font-bold leading-8 text-white">Welcome back, John</h2></span>
+                <span class="w-full h-5"><p class="text-white text-xs font-normal leading-5">Here is what is happening with your platform today.</p></span>
+              </div>
+              <!-- Horizontal Card -->
+              <div class="gap-4  grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 mt-2 justify-center">
+                <!-- user -->
+                  <div class="flex bg-white rounded-xl p-5 gap-4 shadow-2xl items-center">
+                      <div class="w-12 h-12 flex p-3 rounded-lg bg-blue-200 items-center justify-center">
+                          <i class="fas fa-users text-blue-600 font-black text-xl leading-7"></i>
+                      </div>
+                      <div class="flex flex-col">
+                          <Span class="font-normal text-[13.3px] leading-5 text-gray-500">User</Span>
+                          <span class="font-bold text-[17.3px] text-black">2,845</span>
+                      </div>
+                  </div>
+                <!-- article -->
+                  <div class="flex bg-white rounded-xl p-5 gap-4 shadow-2xl items-center">
+                      <div class="w-12 h-12 p-3 rounded-lg bg-green-200 items-center justify-center">
+                          <i class="fas fa-newspaper text-green-600 font-black text-xl leading-7"></i>
+                      </div>
+                      <div class="flex flex-col">
+                          <Span class="font-normal text-[13.3px] leading-5 text-gray-500">Articles</Span>
+                          <span class="font-bold text-[17.3px] text-black">156</span>
+                      </div>
+                  </div>
+                  <!-- commenst -->
+                  <div class="flex bg-white rounded-xl p-5 gap-4 shadow-2xl items-center">
+                      <div class="w-12 h-12 p-3 rounded-lg bg-yellow-200 items-center justify-center">
+                          <i class="fas fa-comments text-yellow-600 font-black text-xl leading-7"></i>
+                      </div>
+                      <div class="flex flex-col">
+                          <Span class="font-normal text-[13.3px] leading-5 text-gray-500">Comments</Span>
+                          <span class="font-bold text-[17.3px] text-black">1234</span>
+                      </div>
+                  </div>
+                  <!-- pages -->
+                  <div class=" flex bg-white rounded-xl p-5 gap-4 shadow-2xl items-center">
+                      <div class="w-12 h-12 p-3 rounded-lg bg-purple-200 items-center justify-center">
+                          <i class="fas fa-chart-line text-purple-600 font-black text-xl leading-7"></i>
+                      </div>
+                      <div class="max-w-12.5 h-12 flex-col">
+                          <p class="font-normal text-[13.3px] leading-5 text-gray-500">Pages Views</p>
+                          <span class="font-bold text-[17.3px] text-black">45.2K</span>
+                      </div>
+                  </div>
+              </div>
+
+              <!-- Modern Table -->
+              <div class="bg-gray-100 rounded-xl shadow-sm overflow-hidden ">
+                  <div class="px-6 py-4 border-b border-gray-200">
+                       <h2 class="font-bold text-gray-800 text-base">Recent Articles</h2>
+                  </div>
+                  <div class="overflow-x-auto">
+                    <table class="w-full text-sm text-left">
+                        <thead class=" bg-gray-200 text-gray-500 text-xs uppercase">
+                          <tr>
+                            <th class="px-6 py-4 font-semibold">title</th>
+                            <th class="px-6 py-4 font-semibold">author</th>
+                            <th class="px-6 py-4 font-semibold">status</th>
+                            <th class="px-6 py-4 font-semibold hidden md:table-cell">date</th>
+                            <th class="px-6 py-4 font-semibold text-center">action</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                           <tr class="border-t  border-gray-200 hover:bg-gray-50 transition-colors">
+                              <td class="px-6 py-4 font-medium text-gray-900">
+                                Getting Started with React
+                              </td>
+                              <td class="px-6 py-4 text-gray-600">John Doe</td>
+                              <td class="px-6 py-4"><span class="px-3 py-1 rounded-full text-[11px] font-bold bg-green-500 text-gray-600">Published</span></td>
+                              <td class="px-6 py-4 text-gray-600 hidden md:table-cell ">12 Feb 2026</td>
+                              <td class="px-5 py-4">
+                                <div class="flex justify-center gap-3">
+                                    <button><i class="fas fa-edit text-blue-600"></i></button>
+                                    <button><i class="fas fa-trash text-red-600"></i></button>
+
+                                </div>
+                            </td>
+
+                           </tr>
+
+                           <tr class="border-t  border-gray-200 hover:bg-gray-50 transition-colors">
+                              <td class="px-6 py-4 font-medium text-gray-900">
+                                Tailwind Tips
+                              </td>
+                              <td class="px-6 py-4 text-gray-600">Jane smith</td>
+                              <td class="px-6 py-4"><span class="px-3 py-1 rounded-full text-[11px] font-bold bg-yellow-200 text-yellow-600">Draft</span></td>
+                              <td class="px-6 py-4 text-gray-600 hidden md:table-cell ">10 Feb 2026</td>
+                              <td class="px-5 py-4">
+                                <div class="flex justify-center gap-3">
+                                    <button><i class="fas fa-edit text-blue-600"></i></button>
+                                    <button><i class="fas fa-trash text-red-600"></i></button>
+
+                                </div>
+                            </td>
+
+                           </tr>
+                        
+                        </tbody>
+                        
+                    </table>
+                  </div>
+  
+              </div>
+           </main>
+         </div>
+      <!-- sidebar -->
+       <aside id="sidebar" class="fixed lg:static top-0 right-0 h-screen  w-64 bg-gray-900 text-white transform translate-x-full lg:translate-x-0 transition-transform duration-300 z-50">
+        <!-- side bar header sticky -->
+         <div class="p-4 border-b border-gray-800 flex items-center gap-2">
+          <div class="flex items-center gap-2">
+              <i class="fas fa-laptop-code text-2xl text-blue-400"></i>
+          <span class="text-xl font-bold">Admin<span class="text-blue-500">Panel</span></span>
+          </div>
+
+         </div>
+
+         <!-- Profile -->
+         <div class="flex w-full max-w-[256px] items-center h-auto border-b gap-3 border-[#1F2937] p-4">
+              <div class="max-w-56 h-auto gap-2">
+                  <img src="./src/img/550d7b3af1e318a151f9b43f5da55e1bb821309a.png" alt="Profile" class="w-10 h-10 rounded-full object-cover">
+              </div>
+              <div class="w-18.5 h-10">
+                  <p class="font-inter font-bold text-[15.9px] leading-6">John Doe</p>
+                  <span class="font-inter font-normal text-xs text-gray-300">Admin</span>
+              </div>   
+         </div>
+
+         <!-- Navigation -->
+         <nav class="p-4 pb-8">
+          <!-- Main Menu -->
+            <div class="mb-6">
+               <p class="text-xs font-semibold text-gray-500 uppercase tracking-wider px-3 mb-2">Main</p>
+               <ul class="space-y-1">
+                 <li>
+                    <a href="#" class="sidebar-link active">
+                    <i class="fas fa-dashboard"></i>
+                    <span>Dashboard</span>
+                   
+                  </a>
+                 </li>
+                  <li>
+                    <a href="#" class="sidebar-link">
+                    <i class="fas fa-newspaper"></i>
+                     <span>Article</span>
+                     <span class="ml-auto bg-blue-600 text-xs px-2 py-0.5 rounded-full">12</span>
+                  </a>
+                 </li>
+                  <li>
+                    <a href="#" class="sidebar-link">
+                    <i class="fas fa-users"></i>
+                    <span>User</span>
+                     <span class="ml-auto bg-green-600 text-xs px-2 py-0.5 rounded-full">156</span>
+                  </a>
+                 </li>
+                  <li>
+                    <a href="#" class="sidebar-link">
+                    <i class="fas fa-comments"></i>
+                    <span>Comments</span>
+                     <span class="ml-auto bg-red-600 text-xs px-2 py-0.5 rounded-full">8</span>
+
+                  </a>
+                 </li>
+               </ul>
+            </div>
+            <div class="mb-6">
+               <ul class="space-y-1">
+                  <li>
+                    <a href="#" class="sidebar-link">
+                    <i class="fas fa-chart-line"></i>
+                     <span>Reports</span>
+                  </a>
+                 </li>
+                  <li>
+                    <a href="#" class="sidebar-link">
+                    <i class="fas fa-gear"></i>
+                    <span>Settings</span>
+                    </a>
+                 </li>
+                  <li>
+                    <a href="#" class="sidebar-link text-red-600">
+                    <i class="fas fa-sign-out"></i>
+                    <span>Logout</span>
+
+                  </a>
+                 </li>
+               </ul>
+            </div>
+         </nav>
+
+
+     </aside>
+    </div>
+    
+  </body>
+</html>

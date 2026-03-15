@@ -1,0 +1,14 @@
+@import "tailwindcss";
+
+
+/* Custom class */
+
+.sidebar-link{
+  @apply flex items-center gap-3 px-3 py-2.5 text-sm rounded-lg transition duration-200
+}
+.sidebar-link i {
+  @apply w-5
+}
+.sidebar-link.active{
+  @apply bg-blue-600 text-white
+}
